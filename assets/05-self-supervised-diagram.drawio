@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" scale="1" border="0">
+  <diagram id="05-self-supervised-diagram" name="Self-supervised learning">
+    <mxGraphModel dx="1385" dy="1320" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="1370" pageHeight="800" background="#ffffff" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="05-self-supervised-2" parent="1" style="text;html=1;fontSize=26;fontStyle=1;align=left;verticalAlign=middle;fontColor=#222222;" value="Self-supervised learning:" vertex="1">
+          <mxGeometry height="40" width="1290" x="40" y="10" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-3" parent="1" style="rounded=0;html=1;dashed=1;fillColor=none;strokeColor=#999999;fontSize=18;fontStyle=1;fontColor=#555555;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;" value="Stage 1: pretext task, no human labels needed" vertex="1">
+          <mxGeometry height="190" width="1340" x="15" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-4" parent="1" style="rounded=0;html=1;dashed=1;fillColor=none;strokeColor=#999999;fontSize=18;fontStyle=1;fontColor=#555555;align=left;verticalAlign=top;spacingLeft=10;spacingTop=4;" value="Stage 2: downstream task, few labels needed" vertex="1">
+          <mxGeometry height="170" width="1340" x="15" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-5" parent="1" style="shape=cylinder3;size=12;boundedLbl=1;whiteSpace=wrap;html=1;fontSize=18;fontColor=#222222;fillColor=#dae8fc;strokeColor=#6c8ebf;strokeWidth=2;" value="&lt;b&gt;1. Many unlabeled&lt;br&gt;images&lt;/b&gt;" vertex="1">
+          <mxGeometry height="92" width="210" x="40" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-6" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;fontColor=#222222;fillColor=#f8cecc;strokeColor=#b85450;strokeWidth=2;" value="&lt;b&gt;2. Create a task&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;transform, record label&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="210" x="400" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-7" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;fontColor=#222222;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" value="&lt;b&gt;3. Solve pretext task&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;predict generated label&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="210" x="760" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-8" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;fontColor=#222222;fillColor=#f5f5f5;strokeColor=#666666;strokeWidth=2;" value="&lt;b&gt;4. Keep the backbone&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;the feature extractor&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="210" x="1120" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-9" parent="1" style="shape=cylinder3;size=12;boundedLbl=1;whiteSpace=wrap;html=1;fontSize=18;fontColor=#222222;fillColor=#ffe6cc;strokeColor=#d79b00;strokeWidth=2;" value="&lt;b&gt;5. Few labeled images&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;labeled by humans&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="210" x="400" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-10" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fontSize=18;fontColor=#222222;fillColor=#e1d5e7;strokeColor=#9673a6;strokeWidth=2;" value="&lt;b&gt;6. Learn real task&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;backbone + new layers&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="210" x="760" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-11" parent="1" style="rounded=1;arcSize=40;whiteSpace=wrap;html=1;fontSize=18;fontColor=#222222;fillColor=#d5e8d4;strokeColor=#82b366;strokeWidth=2;" value="&lt;b&gt;7. Final model&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:16px&quot;&gt;new image in, result out&lt;/font&gt;" vertex="1">
+          <mxGeometry height="92" width="210" x="1120" y="375" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-12" edge="1" parent="1" source="05-self-supervised-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=16;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;fontColor=#333333;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;labelBackgroundColor=#ffffff;verticalAlign=bottom;spacingBottom=3;labelBackgroundColor=none;" target="05-self-supervised-6" value="raw images">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-13" edge="1" parent="1" source="05-self-supervised-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=16;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;fontColor=#333333;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;labelBackgroundColor=#ffffff;verticalAlign=bottom;spacingBottom=3;labelBackgroundColor=none;" target="05-self-supervised-7" value="images +&lt;br&gt;generated labels">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-14" edge="1" parent="1" source="05-self-supervised-7" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=16;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;fontColor=#333333;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;labelBackgroundColor=#ffffff;verticalAlign=bottom;spacingBottom=3;labelBackgroundColor=none;" target="05-self-supervised-8" value="trained&lt;br&gt;model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-15" edge="1" parent="1" source="05-self-supervised-8" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=16;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#7a4f93;fontColor=#7a4f93;exitX=0.5;exitY=1;exitPerimeter=0;entryX=0.5;entryY=0;entryPerimeter=0;labelBackgroundColor=#ffffff;" target="05-self-supervised-10" value="transfer backbone">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1225" y="290" />
+              <mxPoint x="865" y="290" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="05-self-supervised-16" edge="1" parent="1" source="05-self-supervised-9" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=16;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;fontColor=#333333;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;labelBackgroundColor=#ffffff;verticalAlign=bottom;spacingBottom=3;labelBackgroundColor=none;" target="05-self-supervised-10" value="images +&lt;br&gt;true labels">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="05-self-supervised-17" edge="1" parent="1" source="05-self-supervised-10" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;fontSize=16;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#333333;fontColor=#333333;exitX=1;exitY=0.5;exitPerimeter=0;entryX=0;entryY=0.5;entryPerimeter=0;labelBackgroundColor=#ffffff;verticalAlign=bottom;spacingBottom=3;labelBackgroundColor=none;" target="05-self-supervised-11" value="complete&lt;br&gt;model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

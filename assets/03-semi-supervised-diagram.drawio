@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" scale="1" border="0">
+  <diagram id="semi-supervised" name="Semi-supervised learning">
+    <mxGraphModel dx="2005" dy="1911" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="0" pageScale="1" pageWidth="2000" pageHeight="720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacing=0;fontFamily=Arial;fontSize=38;fontStyle=1;fontColor=#222222;" value="Semi-supervised learning: few true labels + many unlabeled images" vertex="1">
+          <mxGeometry height="60" width="1920" x="27" y="18" as="geometry" />
+        </mxCell>
+        <mxCell id="labeled" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#222222;strokeWidth=3;spacing=8;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=18;fillColor=#FFE6CC;strokeColor=#D79B00;" value="&lt;b&gt;1. Few labeled images&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:24px&quot;&gt;labeled by humans&lt;/span&gt;" vertex="1">
+          <mxGeometry height="138" width="315" x="24" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="unlabeled" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#222222;strokeWidth=3;spacing=8;shape=cylinder3;boundedLbl=1;backgroundOutline=1;size=18;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="&lt;b&gt;2. Many unlabeled&lt;br&gt;images&lt;/b&gt;" vertex="1">
+          <mxGeometry height="138" width="315" x="24" y="533" as="geometry" />
+        </mxCell>
+        <mxCell id="initial" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#222222;strokeWidth=3;spacing=8;rounded=0;fillColor=#E1D5E7;strokeColor=#9673A6;" value="&lt;b&gt;3. Initial model&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:24px&quot;&gt;learns from few labels&lt;/span&gt;" vertex="1">
+          <mxGeometry height="138" width="315" x="564" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="pseudo" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#222222;strokeWidth=3;spacing=8;rounded=0;fillColor=#F8CECC;strokeColor=#B85450;" value="&lt;b&gt;4. Pseudo-labeling&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:24px&quot;&gt;model guesses labels&lt;/span&gt;" vertex="1">
+          <mxGeometry height="138" width="315" x="564" y="533" as="geometry" />
+        </mxCell>
+        <mxCell id="filter" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#222222;strokeWidth=3;spacing=8;rounded=0;fillColor=#F5F5F5;strokeColor=#666666;" value="&lt;b&gt;5. Filter pseudo-labels&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:24px&quot;&gt;keep confident ones&lt;/span&gt;" vertex="1">
+          <mxGeometry height="138" width="315" x="1104" y="533" as="geometry" />
+        </mxCell>
+        <mxCell id="retrain" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#222222;strokeWidth=3;spacing=8;rounded=0;fillColor=#E1D5E7;strokeColor=#9673A6;" value="&lt;b&gt;6. Retrain&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:24px&quot;&gt;true + pseudo-labels&lt;/span&gt;" vertex="1">
+          <mxGeometry height="138" width="315" x="1104" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="final" parent="1" style="html=1;whiteSpace=wrap;align=center;verticalAlign=middle;fontFamily=Arial;fontSize=26;fontColor=#222222;strokeWidth=3;spacing=8;rounded=1;arcSize=45;fillColor=#D5E8D4;strokeColor=#82B366;" value="&lt;b&gt;7. Final model&lt;/b&gt;&lt;br&gt;&lt;span style=&quot;font-size:24px&quot;&gt;new image in, label out&lt;/span&gt;" vertex="1">
+          <mxGeometry height="138" width="315" x="1644" y="203" as="geometry" />
+        </mxCell>
+        <mxCell id="e-initial" edge="1" parent="1" source="labeled" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="initial" value="images +&lt;br&gt;true labels">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-36" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-unlabeled" edge="1" parent="1" source="unlabeled" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="pseudo" value="raw images">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-22" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-temporary" edge="1" parent="1" source="initial" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.25;entryY=0;" target="pseudo" value="temporary model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-filter" edge="1" parent="1" source="pseudo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="filter" value="pseudo-labels&lt;br&gt;+ confidence">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-36" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-retrain" edge="1" parent="1" source="filter" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=0.75;exitY=0;entryX=0.75;entryY=1;strokeColor=#B85450;fontColor=#D04440;" target="retrain" value="good pseudo-labels">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-true-labels" edge="1" parent="1" source="labeled" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;strokeColor=#B86A00;fontColor=#B86A00;" target="retrain" value="images + true labels">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="181.5" y="143" />
+              <mxPoint x="1261.5" y="143" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-repeat" edge="1" parent="1" source="retrain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=0.25;exitY=1;entryX=0.85;entryY=0;dashed=1;dashPattern=8 8;strokeColor=#82529C;fontColor=#82529C;" target="pseudo" value="repeat">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1182.75" y="437" />
+              <mxPoint x="831.75" y="437" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-final" edge="1" parent="1" source="retrain" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeWidth=3;strokeColor=#333333;fontColor=#333333;fontFamily=Arial;fontSize=24;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="final" value="better&lt;br&gt;model">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="-36" as="offset" />
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
